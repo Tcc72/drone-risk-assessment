@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Risk Assessment</title>
+<meta name="description" content="CaptureWorks drone pre-flight risk assessment: client intelligence, airspace, hazards, 5x5 risk matrix, on-site checks and a signed PDF job pack.">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CW Drone RA">
+<meta name="application-name" content="CW Drone RA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<meta property="og:title" content="CaptureWorks Drone Risk Assessment">
+<meta property="og:description" content="Step-by-step drone pre-flight risk assessment and PDF job pack.">
+<meta property="og:image" content="logo-900.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Michroma&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical field tool; a colleague's checklist, never a form-filling chore.
+   IDEA: the laminated pilot kneeboard / mission planning sheet, one card per step.
+   PICTURE: the live 5x5 risk matrix with every hazard plotted on it; the wizard itself up top.
+   BRAND: CaptureWorks, "Visuals that work harder". Black ground, white ink, CaptureWorks orange accent; green/amber/red only for risk. Michroma for the wordmark, Barlow + Barlow Condensed for the tool.
+   LAYOUT: sticky ink header, scrolling stepper, one calm column of cards, big Back/Next bar at the bottom. */
+:root{color-scheme:dark;--bg:#050505;--card:#121212;--ink:#f5f5f3;--mute:#a6a6a6;--line:#2c2c2c;--acc:#f9700a;--on-acc:#0a0a0a;--accbg:#2b1505;--field:#0b0b0b;--lo:#2f8a46;--md:#e3b100;--hi:#d63326;--top:#000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:28px}h3{font-size:20px}
+a{color:var(--acc)}
+.top{position:sticky;top:0;z-index:20;background:var(--top);color:#f2f2ee;padding:10px max(4vw,14px);display:flex;align-items:center;gap:12px}
+.top{border-bottom:2px solid var(--acc);padding-top:max(10px,env(safe-area-inset-top))}
+.top .brand{font:400 15px Michroma,"Barlow Condensed",sans-serif;letter-spacing:.04em;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;cursor:pointer;padding:6px 0;min-height:44px}
+.top .brand img{height:36px;width:auto;display:block}.top .brand .o{color:var(--acc)}
+.wm{font-family:Michroma,sans-serif}.tagline{font:500 13px Barlow,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);margin:8px 0 0}
+.hero-logo{width:100%;max-width:440px;height:auto;display:block;border-radius:10px}
+.top .t{flex:1;font-size:15px;color:#c9ccd1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat{font-size:13px;color:#aeb3ba;white-space:nowrap}
+main{max-width:980px;margin:0 auto;padding:20px max(4vw,14px) 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px);margin:0 0 16px}
+.lede{color:var(--mute);max-width:68ch;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 18px;margin-top:14px}
+.fl{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}.fl.wide{grid-column:1/-1}
+.fl small{font-weight:400;color:var(--mute);font-size:13px}
+input,textarea,select{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+textarea{resize:vertical;line-height:1.45}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--accbg)}
+.btn{font:600 16px Barlow,sans-serif;min-height:46px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.sm{min-height:44px;padding:6px 12px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sec{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:500 15px Barlow,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;text-align:left}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);cursor:pointer;font:500 15px Barlow,sans-serif;color:var(--ink);text-align:left;width:100%;min-height:48px}
+.chk i{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid var(--mute);display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff}
+.chk[aria-pressed=true]{border-color:var(--lo)}.chk[aria-pressed=true] i{background:var(--lo);border-color:var(--lo)}
+.chkl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px;margin-top:12px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 12px;scroll-snap-type:x proximity}
+.steps button{flex:none;scroll-snap-align:start;font:600 14px Barlow,sans-serif;min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.steps button b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink);font-size:13px}
+.steps button.done b{background:var(--lo);color:#fff}
+.steps button[aria-current=step]{border-color:var(--acc);color:var(--ink)}.steps button[aria-current=step] b{background:var(--acc);color:var(--on-acc)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom))}
+.nav .in{max-width:980px;margin:0 auto;display:flex;gap:10px}.nav .btn{flex:1}
+.info{border-left:4px solid var(--acc);background:var(--accbg);padding:12px 14px;border-radius:0 10px 10px 0;margin-top:14px;font-size:15px}
+.warn{border-left:4px solid var(--hi);background:color-mix(in srgb,var(--hi) 12%,var(--card));padding:12px 14px;border-radius:0 10px 10px 0;margin-top:12px}
+.ok{border-left:4px solid var(--lo);background:color-mix(in srgb,var(--lo) 12%,var(--card));padding:12px 14px;border-radius:0 10px 10px 0;margin-top:12px}
+.b{display:inline-flex;align-items:center;gap:6px;font:700 14px Barlow,sans-serif;padding:4px 10px;border-radius:8px;white-space:nowrap;background:var(--line);color:var(--ink)}
+.b.lo{background:var(--lo);color:#fff}.b.md{background:var(--md);color:#1b1400}.b.hi{background:var(--hi);color:#fff}
+.mx{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:4px;margin-top:14px}
+.mx .c{min-height:clamp(52px,9vw,78px);border-radius:8px;padding:4px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:3px;position:relative}
+.mx .c.lo{background:color-mix(in srgb,var(--lo) 28%,var(--card))}.mx .c.md{background:color-mix(in srgb,var(--md) 34%,var(--card))}.mx .c.hi{background:color-mix(in srgb,var(--hi) 30%,var(--card))}
+.mx .c .n{position:absolute;right:6px;bottom:3px;font-size:13px;color:var(--mute);font-weight:600}
+.mx .ax{font-size:13px;color:var(--mute);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:2px}
+.mx .tag{font:700 13px Barlow,sans-serif;min-width:24px;height:24px;padding:0 5px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.mx .tag.i{background:transparent;color:var(--ink);border:1.5px dashed var(--ink)}
+.axt{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+.hz{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;background:var(--field)}
+.hz header{display:flex;gap:10px;align-items:center}
+.hz header .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.hz header input{font-weight:600}
+.cat{font-size:13px;color:var(--mute);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.seg button{min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Barlow,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:12px;align-items:end}
+.sl .lab{font-weight:600;font-size:14px;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}.sl .lab em{font-style:normal;font-weight:400;color:var(--mute)}
+.score{display:flex;align-items:center;gap:10px;min-height:44px}
+.lst{display:grid;gap:12px;margin-top:16px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.item h3{font-size:20px}.item p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:14px}
+.stats div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.stats b{display:block;font:700 26px "Barlow Condensed",sans-serif}.stats span{font-size:13px;color:var(--mute)}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin-top:12px}
+.dec button{min-height:56px;font:700 18px Barlow,sans-serif;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.dec button[aria-pressed=true].go{background:var(--lo);border-color:var(--lo);color:#fff}
+.dec button[aria-pressed=true].cond{background:var(--md);border-color:var(--md);color:#1b1400}
+.dec button[aria-pressed=true].no{background:var(--hi);border-color:var(--hi);color:#fff}
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(10,12,14,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.dlg.on{display:flex}.dlg .box{background:var(--card);color:var(--ink);border-radius:14px;padding:20px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.dlg.wide .box{max-width:900px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;font-weight:600;max-width:90vw}
+.toast.on{opacity:1}
+.rep table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 16px}.rep th,.rep td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.rep th{background:var(--field)}
+.muted{color:var(--mute)}.small{font-size:14px}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+@media(max-width:600px){.item{grid-template-columns:1fr}.item .acts{justify-content:flex-start}.stat{display:none}.mx .ax{font-size:11px}.hide-sm{display:none}}
+@media print{.top,.nav,.steps,.btn,.noprint{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header class="top"><button class="brand" data-act="home" aria-label="All assessments"><img src="mark.jpg" alt="" width="58" height="36"><span class="hide-sm">CAPTURE<span class="o">WORKS</span></span></button><span class="t" id="ttl"></span><span class="stat" id="stat">Loading…</span></header>
+<main id="app"><p>Loading the risk assessment tool…</p></main>
+<div class="nav" id="nav" hidden><div class="in"><button class="btn" data-act="prev" id="bprev">Back</button><button class="btn pri" data-act="next" id="bnext">Next</button></div></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box" id="dlgb"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="imp" accept=".json,application/json" hidden>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d&&m&&y?`${d}/${m}/${y}`:s};
+const gp=(o,p)=>p.split('.').reduce((x,k)=>x==null?x:x[k],o);
+const sp=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((x,k)=>x[k]??(x[k]={}),o)[l]=v};
+
+const DEF={lowMax:4,medMax:12,sev:['Negligible','Minor','Moderate','Major','Catastrophic'],lik:['Rare','Unlikely','Possible','Likely','Almost certain']};
+const SEVH=['No injury; negligible damage','First-aid injury; minor damage','Injury needing medical treatment; significant damage','Serious injury; major damage or loss of aircraft','Fatality, multiple serious injuries or mid-air collision'];
+const LIKH=['Only in exceptional circumstances','Not expected to happen','Might happen occasionally','Will probably happen','Expected to happen'];
+const WHO=['Crew','Client','Public','Property','UAS','Animals','Other aircraft'];
+const STEPS=['Client intelligence','Airspace','Scope & flight geography','Identify hazards','Assess risk','On-site dynamic RA','Record & sign off'];
+const PRE={
+ Air:[['Manned aircraft (GA, microlights)','Lookout and observer, monitor airband/ADS-B, stay low, land if traffic approaches'],['Helicopters / HEMS / police routes','Check heli-routes and HEMS sites, observer lookout, descend and hold or land immediately'],['Gliding, paragliding & hang gliding','Check gliding sites and winch launch areas on the chart, keep well below and clear'],['Military low flying','Check low flying areas and the CADS/MOD notification process, extra lookout'],['Other drones operating nearby','Check drone apps, liaise with other operators, agree heights and areas'],['Cranes & tall structures','Survey heights, keep lateral separation, set RTH height above the tallest obstacle'],['Birds (raptors, gulls, flocks)','Watch for bird activity, avoid nesting season areas, be ready to climb or land'],['Aerodrome / ATZ / FRZ nearby','Confirm FRZ boundary, obtain ATC/aerodrome permission, keep comms with ATC']],
+ Ground:[['Uninvolved people / public','Cordon and controlled area, marshal, brief, pause when people enter, keep separation distances'],['Roads & moving vehicles','Do not overfly live traffic, offset flight path, consider traffic management or timing'],['Livestock & animals','Liaise with landowner, keep height and distance, avoid startling animals'],['Confined take-off / landing site','Survey and mark the site, landing pad, clear of obstructions, alternate landing area'],['Overhead power lines & cables','Identify and mark lines, keep lateral separation, no flight beneath lines'],['Trees, buildings & obstructions','Keep visual line of sight, set obstacle avoidance and RTH height, plan approach paths'],['RF interference / magnetic sources','Check for masts, substations, steel structures; calibrate compass away from metal; pre-flight range check'],['Water','Avoid low flight over water, consider flotation, plan recovery'],['Railways','Stay clear of the line and overhead equipment unless permitted by the rail operator'],['Sensitive sites (schools, hospitals, prisons)','Check restrictions, respect privacy, avoid overflight']],
+ Environment:[['Wind & gusts','Check forecast and on-site wind, stay inside manufacturer limits, keep battery reserve for headwind return'],['Rain / precipitation','Do not fly beyond the aircraft IP rating, monitor radar, abort if rain arrives'],['Low temperature / battery performance','Warm batteries, monitor voltage, shorten flights'],['Low light / sun glare','Plan around sunrise/sunset, use lighting, position to avoid glare'],['Poor visibility / low cloud','Maintain VLOS, abort if visibility drops']],
+ 'Aircraft & systems':[['Loss of control link / flyaway','Set failsafe to RTH, check link quality, keep within range, brief emergency procedure'],['GNSS loss / poor satellites','Wait for full lock, be competent in ATTI mode, avoid urban canyons'],['Battery failure / fire','Check cells and swelling, store in LiPo bags, fire extinguisher on site'],['Mechanical / propeller failure','Pre-flight inspection, replace damaged props, maintenance log']]
+};
+const AIRCLS={
+ 'Class A':'Controlled airspace with the highest level of control. Treat as unavailable to drones unless you hold specific permission from the controlling authority.',
+ 'Class C':'Controlled airspace. Check whether the site lies inside an aerodrome Flight Restriction Zone or another restriction; if so you need permission from the aerodrome or ATC. Expect manned traffic at low level near approach and departure paths.',
+ 'Class D':'Controlled airspace, typically around aerodromes. If the site is inside the FRZ you must obtain permission from the aerodrome/ATC before flying. Expect circuit and approach traffic at low level.',
+ 'Class E':'Controlled airspace (limited in the UK). Check for associated restrictions and expect IFR traffic.',
+ 'Class G':'Uncontrolled airspace. No ATC clearance is needed, but you share it with GA, helicopters, gliders and military low flying, so see-and-avoid and give way to manned aircraft.'
+};
+const RESTR=['Aerodrome FRZ','Restricted area (R)','Danger area (D)','Prohibited area (P)','RA(T) / temporary restriction','TDA','Military low flying area','ATZ / airfield nearby','None identified'];
+const CATS=['Open A1','Open A2','Open A3','Specific: Operational Authorisation (PDRA01)','Specific: Operational Authorisation (SORA/OSC)','Other / exemption'];
+const AIRCHK=['Checked aeronautical chart / drone app (e.g. Drone Assist)','NOTAMs checked for the date and time','Flyer ID valid','Operator ID valid and displayed on aircraft','Insurance in date','Landowner / site permission obtained','Permissions for restricted airspace obtained (if needed)','Max height 120 m (400 ft) AGL planned unless authorised'];
+const AUT=['Parachuting / drop zone','Microlights','Gliders / winch launch','Paragliders / hang gliders','Helicopters / HEMS','Airfield / airstrip traffic','Model aircraft club','Military low flying','Hot air balloons','Other drone operators','Other'];
+const NEAR=['Congested area','Aerodrome / airfield','Heliport / HEMS site','Gliding site','Military site','Schools / hospitals','Prison','Power infrastructure','Railway','Major road','Water','Crowds / events','Other hazardous site'];
+const DYN=['Site matches the plan (access, take-off and landing areas)','Crew, observers and client briefed','Cordon / controlled area set up','Public and third parties managed','NOTAMs and drone app re-checked on the day','Weather within aircraft limits','Airframe, props and gimbal inspected','Batteries charged, warm and undamaged','Compass/IMU OK, no error warnings','GNSS lock and home point set','RTH height set above obstacles','Failsafe / loss-of-link action set','RF environment checked','Emergency procedures and landing area confirmed','First aid kit and fire extinguisher on site'];
+
+let ST={list:{},settings:{...DEF},view:'home',step:0,curId:null,mode:'res'};
+const cur=()=>ST.list[ST.curId];
+const band=s=>!s?'':s<=ST.settings.lowMax?'lo':s<=ST.settings.medMax?'md':'hi';
+const bname=b=>({lo:'Low',md:'Medium',hi:'High'})[b]||'Not scored';
+const iniS=h=>h.s&&h.l?h.s*h.l:0;
+const resS=h=>h.rs&&h.rl?h.rs*h.rl:0;
+const effS=h=>resS(h)||iniS(h);
+const badge=s=>s?`<span class="b ${band(s)}">${s} · ${bname(band(s))}</span>`:`<span class="b">Not scored</span>`;
+
+function blank(){return{id:uid(),created:Date.now(),updated:Date.now(),
+ job:{title:'',client:'',contact:'',phone:'',ref:'',date:today(),start:'',end:'',want:'',deliver:'',live:'',liveNotes:'',access:'',notes:''},
+ crew:{pilot:'',flyerId:'',operatorId:'',observer:'',others:'',aircraft:'',classMark:'',mtom:'',insurer:''},
+ air:{type:'',cls:'',restr:{},category:'',perms:'',legal:'',checks:{},atc:{req:'',unit:'',phone:'',freq:'',contact:'',ref:'',status:''},users:[]},
+ geo:{location:'',grid:'',w3w:'',area:'',maxH:'',radius:'',toff:'',alt:'',emerg:'',buffer:'',cordon:'',near:{},scope:''},
+ hz:[],dyn:{checks:{},wind:'',gust:'',temp:'',vis:'',cloud:'',precip:'',kp:'',people:'',changes:'',time:'',date:''},
+ rec:{decision:'',accept:false,name:'',date:'',notes:''}}}
+function mkHz(cat,name,hint,onsite){return{id:uid(),cat,name,hint:hint||'',who:{},how:'',s:0,l:0,mit:'',rs:0,rl:0,cond:'',onsite:!!onsite}}
+
+/* ---------- storage ---------- */
+const LS='uasra.v1';let col=null,deleted=new Set();
+function lsLoad(){try{const j=JSON.parse(localStorage.getItem(LS)||'{}');ST.list=j.list||{};ST.settings={...DEF,...(j.settings||{})};deleted=new Set(j.deleted||[])}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({list:ST.list,settings:ST.settings,deleted:[...deleted]}))}catch(e){}}
+const timers=new Map(),busy=new Set();
+function setStat(t){$('#stat').textContent=t}
+function touch(){const a=cur();if(a){a.updated=Date.now();queue(a.id)}lsSave()}
+function queue(id){if(!col){setStat('Saved on this device');return}clearTimeout(timers.get(id));timers.set(id,setTimeout(()=>push(id),900));setStat('Saving…')}
+async function push(id){timers.delete(id);if(busy.has(id)){queue(id);return}busy.add(id);
+ try{const ref=col.doc(id);
+  if(id==='_settings')await ref.set({settings:JSON.stringify(ST.settings)});
+  else if(ST.list[id]){const a=ST.list[id];await ref.set({json:JSON.stringify(a),updated:a.updated});if(!a.synced){a.synced=true;lsSave()}}
+  else{await ref.delete();deleted.delete(id);lsSave()}
+  setStat('Saved to your account')}catch(e){setStat('Saved on this device (sync failed)')}
+ busy.delete(id)}
+function initDb(){setStat('Saved on this device')}
+
+/* ---------- UI helpers ---------- */
+function F(p,label,o={}){const a=cur(),v=gp(a,p)??'',id='f-'+p.replace(/\./g,'-');let c;
+ if(o.area)c=`<textarea id="${id}" data-f="${p}" rows="${o.rows||3}" placeholder="${esc(o.ph||'')}">${esc(v)}</textarea>`;
+ else if(o.opts)c=`<select id="${id}" data-f="${p}" ${o.rr?'data-rr="1"':''}><option value="">Choose…</option>${o.opts.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+ else c=`<input id="${id}" data-f="${p}" type="${o.type||'text'}" value="${esc(v)}" placeholder="${esc(o.ph||'')}" ${o.im?`inputmode="${o.im}"`:''} autocomplete="off">`;
+ return`<label class="fl${o.wide?' wide':''}" for="${id}"><span>${esc(label)}</span>${o.hint?`<small>${esc(o.hint)}</small>`:''}${c}</label>`}
+function chips(p,items){const m=gp(cur(),p)||{};return`<div class="chips">${items.map(x=>`<button type="button" class="chip" data-act="chip" data-p="${p}" data-k="${esc(x)}" aria-pressed="${!!m[x]}">${esc(x)}</button>`).join('')}</div>`}
+function checks(p,items){const m=gp(cur(),p)||{};return`<div class="chkl">${items.map(x=>`<button type="button" class="chk" data-act="chip" data-p="${p}" data-k="${esc(x)}" aria-pressed="${!!m[x]}"><i>${m[x]?'✓':''}</i><span>${esc(x)}</span></button>`).join('')}</div>`}
+const cnt=(m,items)=>items.filter(x=>m&&m[x]).length;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function dialog(html,wide){$('#dlgb').innerHTML=html;$('#dlg').classList.toggle('wide',!!wide);$('#dlg').classList.add('on');const f=$('#dlgb').querySelector('button');f&&f.focus()}
+function closeDlg(){$('#dlg').classList.remove('on')}
+
+function matrix(hz,mode){const s=ST.settings;let h='<div class="mx" role="img" aria-label="5 by 5 risk matrix">';
+ for(let l=5;l>=1;l--){h+=`<div class="ax"><span><b>${l}</b><span class="hide-sm"> ${esc(s.lik[l-1])}</span></span></div>`;
+  for(let v=1;v<=5;v++){const sc=l*v;const tags=hz.map((x,i)=>{const[S,L]=mode==='ini'?[x.s,x.l]:[x.rs||x.s,x.rl||x.l];const isIni=mode!=='ini'&&!(x.rs&&x.rl);return S===v&&L===l?`<span class="tag${isIni?' i':''}" title="${esc(x.name)}">${i+1}</span>`:''}).join('');
+   h+=`<div class="c ${band(sc)}">${tags}<span class="n">${sc}</span></div>`}}
+ h+='<div></div>';for(let v=1;v<=5;v++)h+=`<div class="ax"><span><b>${v}</b><span class="hide-sm"><br>${esc(s.sev[v-1])}</span></span></div>`;
+ return h+'</div><div class="axt">Severity →  ·  Likelihood ↑</div>'}
+
+function seg(hid,k,val,labels){return`<div class="seg" role="group">${[1,2,3,4,5].map(n=>`<button type="button" data-act="seg" data-h="${hid}" data-k="${k}" data-v="${n}" aria-pressed="${val===n}" title="${esc(labels[n-1])}">${n}</button>`).join('')}</div>`}
+function hzCard(x,i){const s=ST.settings;
+ return`<article class="hz" id="hz-${x.id}"><header><span class="num">${i+1}</span><input data-h="${x.id}" data-k="name" value="${esc(x.name)}" aria-label="Hazard name"><span class="cat hide-sm">${esc(x.cat)}${x.onsite?' · on-site':''}</span><button class="btn sm" data-act="rmhz" data-h="${x.id}" aria-label="Remove hazard">Remove</button></header>
+ <div class="fl" style="margin-top:12px"><span>Who might be harmed?</span><div class="chips" style="margin-top:2px">${WHO.map(w=>`<button type="button" class="chip" data-act="who" data-h="${x.id}" data-k="${w}" aria-pressed="${!!x.who[w]}">${w}</button>`).join('')}</div></div>
+ <label class="fl" style="margin-top:12px"><span>How could they be harmed?</span><textarea data-h="${x.id}" data-k="how" rows="2" placeholder="e.g. aircraft strikes a person after loss of control">${esc(x.how)}</textarea></label>
+ <h3 style="margin-top:16px">Initial risk</h3>
+ <div class="sl"><div><div class="lab">Severity <em>${x.s?esc(s.sev[x.s-1]):''}</em></div>${seg(x.id,'s',x.s,s.sev)}</div><div><div class="lab">Likelihood <em>${x.l?esc(s.lik[x.l-1]):''}</em></div>${seg(x.id,'l',x.l,s.lik)}</div><div class="score">${badge(iniS(x))}</div></div>
+ <label class="fl" style="margin-top:14px"><span>Mitigations / controls</span>${x.hint?`<small>Suggested: ${esc(x.hint)}</small>`:''}<textarea data-h="${x.id}" data-k="mit" rows="3" placeholder="What will you put in place to reduce the risk?">${esc(x.mit)}</textarea></label>
+ ${x.hint&&!x.mit?`<button class="btn sm" style="margin-top:6px" data-act="usehint" data-h="${x.id}">Use suggestion</button>`:''}
+ <h3 style="margin-top:16px">Residual risk (after mitigation)</h3>
+ <div class="sl"><div><div class="lab">Severity <em>${x.rs?esc(s.sev[x.rs-1]):''}</em></div>${seg(x.id,'rs',x.rs,s.sev)}</div><div><div class="lab">Likelihood <em>${x.rl?esc(s.lik[x.rl-1]):''}</em></div>${seg(x.id,'rl',x.rl,s.lik)}</div><div class="score">${badge(resS(x))}</div></div>
+ ${band(resS(x))==='hi'?'<div class="warn">Residual risk is still High. Add further mitigation or do not fly.</div>':''}
+ <label class="fl" style="margin-top:14px"><span>Conditions attached to safe flight</span><input data-h="${x.id}" data-k="cond" value="${esc(x.cond)}" placeholder="e.g. Fly only when the footpath is clear and marshalled"></label></article>`}
+
+function userCard(u){const v=k=>esc(u[k]||''),inp=(k,l,o={})=>`<label class="fl${o.wide?' wide':''}"><span>${l}</span>${o.opts?`<select data-u="${u.id}" data-k="${k}"><option value="">Choose…</option>${o.opts.map(x=>`<option ${x===u[k]?'selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input data-u="${u.id}" data-k="${k}" value="${v(k)}" placeholder="${esc(o.ph||'')}" ${o.type?`type="${o.type}"`:''}>`}</label>`;
+ const linked=cur().hz.some(h=>h.id===u.hz);
+ return`<div class="hz"><div class="grid" style="margin-top:0">${inp('type','Type of air user',{opts:AUT})}${inp('name','Name / site',{ph:'e.g. Hinton Skydiving Centre'})}${inp('dist','Distance',{ph:'e.g. 3 km'})}${inp('dir','Direction from site',{opts:['N','NE','E','SE','S','SW','W','NW','Overhead / on site']})}${inp('contact','Contact details',{ph:'Phone, radio frequency, email'})}${inp('notes','Notes',{ph:'Operating hours, heights, NOTAM ref…',wide:1})}</div>
+ <div class="row" style="margin-top:10px">${linked?'<span class="b lo">In hazard register</span>':`<button class="btn sm pri" data-act="userhz" data-k="${u.id}">Add to hazard register</button>`}<button class="btn sm" data-act="rmuser" data-k="${u.id}">Remove</button></div></div>`}
+const userDesc=u=>[u.type,u.name,[u.dist,u.dir].filter(Boolean).join(' '),u.contact&&'contact: '+u.contact,u.notes].filter(Boolean).join(' · ');
+/* ---------- steps ---------- */
+const stepDone=[
+ a=>!!(a.job.client&&a.job.want&&a.job.date),
+ a=>!!(a.air.cls&&a.air.category&&(a.air.atc||{}).req),
+ a=>!!(a.geo.location&&a.geo.maxH),
+ a=>a.hz.length>0,
+ a=>a.hz.length>0&&a.hz.every(h=>iniS(h)&&h.mit&&resS(h)),
+ a=>cnt(a.dyn.checks,DYN)===DYN.length,
+ a=>!!(a.rec.decision&&a.rec.accept&&a.rec.name)];
+const SR=[
+ a=>`<h2>Client intelligence</h2><p class="lede">What does the client actually want, where and when, and are they expecting live changes to the task?</p>
+ <div class="grid">${F('job.title','Job name',{ph:'e.g. Roof survey, Mill Lane'})}${F('job.ref','Job / reference number')}${F('job.client','Client')}${F('job.contact','Client contact')}${F('job.phone','Contact phone',{type:'tel'})}${F('job.date','Date of flight',{type:'date'})}${F('job.start','Planned start',{type:'time'})}${F('job.end','Planned finish',{type:'time'})}
+ ${F('geo.location','Where: site address or description',{wide:1})}
+ ${F('job.want','What does the client actually want?',{area:1,wide:1,ph:'Purpose of the flight and the outcome they need'})}
+ ${F('job.deliver','Deliverables',{area:1,rows:2,ph:'Stills, video, orthomosaic, inspection report…'})}
+ ${F('job.access','Site access & permissions',{area:1,rows:2,ph:'Landowner, access times, site induction, parking'})}
+ ${F('job.live','Expecting live changes to the task?',{opts:['No','Possibly','Yes']})}${F('job.liveNotes','Details of possible changes')}</div>
+ <div class="sec"><h3>Team & aircraft</h3><div class="grid">${F('crew.pilot','Remote pilot')}${F('crew.flyerId','Flyer ID')}${F('crew.operatorId','Operator ID')}${F('crew.observer','Observer(s)')}${F('crew.others','Other crew / payload operator')}${F('crew.aircraft','Aircraft make & model')}${F('crew.classMark','Class mark')}${F('crew.mtom','Take-off mass (g)',{im:'numeric'})}${F('crew.insurer','Insurer & policy')}</div></div>`,
+ a=>`<h2>Classify the airspace</h2><p class="lede">State clearly what airspace you intend to operate in and what that means for legality and permissions.</p>
+ <div class="grid">${F('air.type','Type',{opts:['Uncontrolled','Controlled'],hint:'Set automatically from the class; change if needed'})}${F('air.cls','Class at the site',{opts:Object.keys(AIRCLS),rr:1,hint:'Most UK low-level work is Class G or D'})}${F('air.category','Operating category',{opts:CATS,rr:1})}</div>
+ ${a.air.cls?`<div class="info"><b>${esc(a.air.cls)}.</b> ${AIRCLS[a.air.cls]}</div>`:''}
+ <div class="sec"><h3>Restrictions affecting the site</h3><p class="small muted">Inside an aerodrome Flight Restriction Zone (FRZ)? Tick it here and record the ATC details below.</p>${chips('air.restr',RESTR)}</div>
+ <div class="sec"><h3>ATC</h3><div class="grid">${F('air.atc.req','Is ATC permission required?',{opts:['No','Yes','Unsure, checking'],rr:1})}${a.air.atc&&a.air.atc.req&&a.air.atc.req!=='No'?F('air.atc.unit','ATC unit / aerodrome')+F('air.atc.phone','Phone',{type:'tel'})+F('air.atc.freq','Radio frequency',{ph:'e.g. 118.705'})+F('air.atc.contact','Contact name')+F('air.atc.ref','Permission reference')+F('air.atc.status','Permission status',{opts:['Not yet requested','Requested','Granted','Granted with conditions','Refused']}):''}</div></div>
+ <div class="sec"><h3>Other air users in the vicinity</h3><p class="small muted">Parachuting, microlights, gliders and so on. Their distance, direction and contact details help you judge likelihood and severity in the risk assessment.</p>${(a.air.users||[]).map(userCard).join('')}
+ <button class="btn dark" style="margin-top:12px" data-act="adduser">Add an air user</button></div>
+ <div class="grid">${F('air.perms','Permissions required and status',{area:1,wide:1,ph:'e.g. FRZ permission from ATC requested, reference…'})}${F('air.legal','What this means for legality',{area:1,wide:1,ph:'Summarise why the flight is legal in this airspace and category'})}</div>
+ <div class="sec"><h3>Pre-flight legal checks</h3>${checks('air.checks',AIRCHK)}</div>
+ <div class="info">Check the current CAA rules for your category before every job: <a href="https://www.caa.co.uk/drones/" target="_blank" rel="noopener">caa.co.uk/drones</a>.</div>`,
+ a=>`<h2>Scope & flight geography</h2><p class="lede">Define the area you will operate in and the areas around it that could pose a risk: congested areas, airfields, sites aircraft operate from and other hazardous sites.</p>
+ <h3 style="margin-top:16px">In the vicinity</h3>${chips('geo.near',NEAR)}
+ <div class="grid">${F('geo.scope','Scope notes',{area:1,wide:1,ph:'Distances and directions to the things above'})}</div>
+ <div class="sec"><h3>Flight geography</h3><div class="grid">${F('geo.grid','Grid ref / coordinates',{ph:'e.g. SU 123 456 or 51.50, -0.12'})}${F('geo.w3w','what3words')}${F('geo.maxH','Max height AGL (m)',{im:'numeric',hint:'Open category limit is 120 m'})}${F('geo.radius','Max horizontal distance from pilot (m)',{im:'numeric'})}
+ ${F('geo.area','Operating area (where the flight will take place)',{area:1,wide:1,ph:'Describe the flight volume and route'})}
+ ${F('geo.toff','Take-off / landing point')}${F('geo.alt','Alternate landing point')}${F('geo.emerg','Emergency landing / contingency area')}${F('geo.buffer','Ground risk buffer')}
+ ${F('geo.cordon','Cordon / controlled ground area',{area:1,wide:1,rows:2})}</div></div>`,
+ a=>`<h2>Identify the hazards</h2><p class="lede">Tap every hazard that applies to this job. Anything that could pose danger, from a tree to an airport in the next field, must be identified and assessed.</p>
+ ${Object.entries(PRE).map(([g,arr])=>`<div class="sec"><h3>${esc(g)} risk</h3><div class="chips">${arr.map(([n])=>`<button type="button" class="chip" data-act="pre" data-g="${esc(g)}" data-k="${esc(n)}" aria-pressed="${a.hz.some(h=>h.name===n)}">${esc(n)}</button>`).join('')}</div></div>`).join('')}
+ <div class="sec"><h3>Add your own</h3><div class="row" style="margin-top:10px"><input id="newhz" placeholder="e.g. Scaffolding on east elevation" style="flex:1;min-width:200px"><button class="btn dark" data-act="addhz">Add hazard</button></div></div>
+ <div class="info">${a.hz.length?`<b>${a.hz.length} hazard${a.hz.length>1?'s':''} identified.</b> Next, decide who might be harmed and score each one.`:'No hazards identified yet.'}</div>`,
+ a=>`<h2>Assess the risk</h2><p class="lede">For each hazard: who might be harmed and how, severity × likelihood (1 lowest, 5 highest), mitigations, and the residual risk that remains.</p>
+ <div class="row" style="margin-top:12px"><div class="chips" style="margin:0"><button class="chip" data-act="mode" data-k="ini" aria-pressed="${ST.mode==='ini'}">Initial risk</button><button class="chip" data-act="mode" data-k="res" aria-pressed="${ST.mode==='res'}">Residual risk</button></div><span class="small muted">${ST.mode==='res'?'Dashed numbers have no residual score yet.':''}</span></div>
+ ${matrix(a.hz,ST.mode)}
+ <p class="small muted">Bands: Low 1–${ST.settings.lowMax}, Medium ${ST.settings.lowMax+1}–${ST.settings.medMax}, High above ${ST.settings.medMax}. <button class="btn sm" data-act="settings">Adjust matrix</button></p>
+ ${a.hz.length?a.hz.map(hzCard).join(''):`<div class="info">No hazards yet. <button class="btn sm" data-act="goto" data-k="3">Identify hazards</button></div>`}`,
+ a=>{const on=a.hz.map((h,i)=>[h,i]).filter(([h])=>h.onsite);return`<h2>On-site dynamic risk assessment</h2><p class="lede">Conditions change. On arrival, and whenever something changes, re-check the site against your plan and put measures in place to lower the risk.</p>
+ <div class="grid">${F('dyn.date','Date',{type:'date'})}${F('dyn.time','Time',{type:'time'})}</div><button class="btn sm" style="margin-top:8px" data-act="stamp">Stamp now</button>
+ <div class="sec"><h3>Weather & site conditions</h3><div class="grid">${F('dyn.wind','Wind speed',{ph:'e.g. 12 mph SW'})}${F('dyn.gust','Gusts',{ph:'e.g. 20 mph'})}${F('dyn.temp','Temperature (°C)',{im:'decimal'})}${F('dyn.vis','Visibility',{ph:'e.g. > 5 km'})}${F('dyn.cloud','Cloud base',{ph:'e.g. 2,000 ft'})}${F('dyn.precip','Precipitation')}${F('dyn.kp','Kp index',{im:'decimal'})}${F('dyn.people','People present / footfall')}</div></div>
+ <div class="sec"><h3>On-site checks <span class="small muted">${cnt(a.dyn.checks,DYN)} of ${DYN.length}</span></h3><div class="row" style="margin-top:8px"><button class="btn sm" data-act="allchk">Mark all done</button></div>${checks('dyn.checks',DYN)}</div>
+ <div class="sec"><h3>New hazards found on site</h3>${on.map(([h,i])=>hzCard(h,i)).join('')}
+ <div class="row" style="margin-top:12px"><input id="newos" placeholder="Describe the new hazard" style="flex:1;min-width:200px"><button class="btn dark" data-act="addos">Add on-site hazard</button></div></div>
+ <div class="grid">${F('dyn.changes','Changes made to the plan',{area:1,wide:1,ph:'e.g. Moved take-off point 20 m north, added second marshal'})}</div>`},
+ a=>{const hi=a.hz.filter(h=>band(effS(h))==='hi'),unsc=a.hz.filter(h=>!iniS(h)||!resS(h)||!h.mit),top=Math.max(0,...a.hz.map(iniS)),topR=Math.max(0,...a.hz.map(effS));
+ const miss=STEPS.slice(0,6).filter((_,i)=>!stepDone[i](a));
+ return`<h2>Record & sign off</h2><p class="lede">If it is not recorded, it does not protect you. Review the findings, make the decision and export the job pack.</p>
+ <div class="stats"><div><b>${a.hz.length}</b><span>Hazards</span></div><div><b>${top?badge(top):'–'}</b><span>Highest initial</span></div><div><b>${topR?badge(topR):'–'}</b><span>Highest residual</span></div><div><b>${cnt(a.dyn.checks,DYN)}/${DYN.length}</b><span>On-site checks</span></div></div>
+ ${miss.length?`<div class="warn"><b>Still to complete:</b> ${miss.map(m=>`<button class="btn sm" style="margin:4px 4px 0 0" data-act="goto" data-k="${STEPS.indexOf(m)}">${esc(m)}</button>`).join('')}</div>`:'<div class="ok">All steps complete.</div>'}
+ ${unsc.length?`<div class="warn">${unsc.length} hazard${unsc.length>1?'s are':' is'} missing a score or mitigation: ${unsc.map(h=>esc(h.name)).join(', ')}.</div>`:''}
+ ${hi.length?`<div class="warn"><b>High residual risk:</b> ${hi.map(h=>esc(h.name)).join(', ')}. Add mitigation until the risk is acceptable, or do not fly.</div>`:''}
+ <div class="sec"><h3>Remote pilot declaration</h3>
+ <button class="chk" style="margin-top:12px" data-act="accept" aria-pressed="${!!a.rec.accept}"><i>${a.rec.accept?'✓':''}</i><span>I am satisfied the residual risk is acceptable to me as the remote pilot. The operation will not present a risk to persons or property greater than an equivalent manned aircraft operation, and will not recklessly or negligently endanger any person or property (Air Navigation Order, Article 241).</span></button>
+ <div class="dec">${[['Go','go'],['Go with conditions','cond'],['No-go','no']].map(([t,c])=>`<button class="${c}" data-act="dec" data-k="${t}" aria-pressed="${a.rec.decision===t}" ${hi.length&&c!=='no'?'disabled title="Not available while a residual risk is High"':''}>${t}</button>`).join('')}</div>
+ <div class="grid">${F('rec.name','Remote pilot name')}${F('rec.date','Date signed',{type:'date'})}${F('rec.notes','Conditions / notes for the record',{area:1,wide:1})}</div></div>
+ <div class="sec noprint"><h3>Export the job pack</h3><p class="small muted">The PDF is a complete, self-contained job pack you can email, print or hand to a client. On iPhone and iPad it opens the share sheet, so you can send it by Mail, AirDrop or WhatsApp, or save it to Files.</p>
+ <div class="row" style="margin-top:10px"><button class="btn pri" data-act="pdf">Download or share PDF</button><button class="btn" data-act="preview">View report</button><button class="btn" data-act="copy">Copy as text</button><button class="btn" data-act="json">Backup (.json)</button></div></div>`}];
+
+/* ---------- views ---------- */
+function home(){const L=Object.values(ST.list).sort((a,b)=>b.updated-a.updated);
+ return`<section class="card hero"><div><img class="hero-logo" src="logo-900.jpg" alt="CaptureWorks, visuals that work harder" width="900" height="482"><h1 style="margin-top:18px">Drone pre-flight risk assessments</h1><p class="lede">A step-by-step job pack: client intelligence, airspace, flight geography, hazards, a 5×5 risk matrix with mitigations, an on-site dynamic assessment and a signed decision.</p>
+ <div class="row" style="margin-top:16px"><button class="btn pri" data-act="new">New assessment</button><button class="btn" data-act="example">Open an example</button><button class="btn" data-act="import">Restore backup</button><button class="btn" data-act="settings">Risk matrix settings</button></div></div>
+ <div>${matrix([],'ini')}</div></section>
+ ${installCard()}<section class="card"><h2>Your assessments</h2>${L.length?`<div class="lst">${L.map(a=>{const r=Math.max(0,...a.hz.map(effS));return`<div class="item"><div><h3>${esc(a.job.title||a.geo.location||'Untitled assessment')}</h3><p>${esc([a.job.client,fmtDate(a.job.date),a.geo.location].filter(Boolean).join(' · '))}</p><p>${a.hz.length} hazards · ${r?badge(r):'not scored'} · ${a.rec.decision?esc(a.rec.decision):'Draft'}</p></div><div class="acts"><button class="btn pri sm" data-act="open" data-k="${a.id}">Open</button><button class="btn sm" data-act="pdf" data-k="${a.id}">PDF</button><button class="btn sm" data-act="dup" data-k="${a.id}">Duplicate</button><button class="btn sm" data-act="del" data-k="${a.id}">Delete</button></div></div>`}).join('')}</div>`:'<p class="muted">No assessments yet. Start a new one, or open the example to see how it works.</p>'}</section>
+ <section class="card"><h2>Why this matters</h2>
+ <p>The CAA's statement on risk: <b>“A UAS must not present a risk to persons or property greater than that for an ‘equivalent’ manned aircraft operation.”</b></p>
+ <p>Remember <a href="https://www.legislation.gov.uk/uksi/2016/765/article/241" target="_blank" rel="noopener">Article 241</a> of the Air Navigation Order: a person must not recklessly or negligently cause or permit an aircraft to endanger any person or property. The level of risk has to be acceptable to you as the remote pilot, and you are accountable for that decision.</p>
+ <p>Risk assessing should never be a box-ticking exercise. If you are new to it, the Health and Safety Executive has guidance and example assessments: <a href="https://www.hse.gov.uk/simple-health-safety/risk/index.htm" target="_blank" rel="noopener">HSE – Risk management</a>.</p></section>`}
+let deferredInstall=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function installCard(){if(standalone()||localStorage.getItem('cw.hideInstall'))return'';
+ if(deferredInstall)return`<section class="card noprint"><h2>Install the app</h2><p class="lede">Add CaptureWorks Drone RA to this device so it opens from its own icon and works offline on site.</p><div class="row" style="margin-top:12px"><button class="btn pri" data-act="install">Install app</button><button class="btn" data-act="noinstall">Not now</button></div></section>`;
+ if(isIOS())return`<section class="card noprint"><h2>Add to your Home Screen</h2><p class="lede">In Safari, tap the <b>Share</b> button, then <b>Add to Home Screen</b>. The app gets the CaptureWorks icon and works offline on site.</p><div class="row" style="margin-top:12px"><button class="btn" data-act="noinstall">Got it</button></div></section>`;
+ return''}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(ST.view==='home')render()});
+addEventListener('appinstalled',()=>{deferredInstall=null;if(ST.view==='home')render();toast('Installed')});
+function settings(){const s=ST.settings;
+ return`<section class="card"><h2>Risk matrix settings</h2><p class="lede">Score = severity × likelihood (1–25). Set where each band ends to match your operations manual.</p>
+ <div class="grid"><label class="fl">Low band ends at<input type="number" min="1" max="23" id="s-low" value="${s.lowMax}" inputmode="numeric"></label><label class="fl">Medium band ends at<input type="number" min="2" max="24" id="s-med" value="${s.medMax}" inputmode="numeric"></label></div>
+ <div class="grid">${[0,1,2,3,4].map(i=>`<label class="fl">Severity ${i+1}<small>${SEVH[i]}</small><input data-sl="sev" data-i="${i}" value="${esc(s.sev[i])}"></label>`).join('')}</div>
+ <div class="grid">${[0,1,2,3,4].map(i=>`<label class="fl">Likelihood ${i+1}<small>${LIKH[i]}</small><input data-sl="lik" data-i="${i}" value="${esc(s.lik[i])}"></label>`).join('')}</div>
+ <div id="spv">${matrix([],'ini')}</div>
+ <div class="row" style="margin-top:16px"><button class="btn pri" data-act="sdone">Done</button><button class="btn" data-act="sreset">Reset to default</button></div></section>`}
+function wizard(){const a=cur();
+ return`<nav class="steps" aria-label="Steps">${STEPS.map((t,i)=>`<button data-act="goto" data-k="${i}" class="${stepDone[i](a)?'done':''}" ${i===ST.step?'aria-current="step"':''}><b>${stepDone[i](a)?'✓':i+1}</b>${esc(t)}</button>`).join('')}</nav><section class="card" id="step">${SR[ST.step](a)}</section>`}
+function render(){const v=ST.view,a=cur();
+ if(v==='wizard'&&!a)ST.view='home';
+ $('#app').innerHTML=ST.view==='wizard'?wizard():ST.view==='settings'?settings():home();
+ $('#nav').hidden=ST.view!=='wizard';
+ $('#ttl').textContent=ST.view==='wizard'?(a.job.title||a.geo.location||'Untitled assessment'):'';
+ if(ST.view==='wizard'){$('#bprev').textContent=ST.step?'Back':'All assessments';$('#bnext').textContent=ST.step===STEPS.length-1?'Finish':'Next: '+STEPS[ST.step+1];
+  const c=document.querySelector('.steps [aria-current]');c&&c.scrollIntoView({block:'nearest',inline:'center'})}}
+function rStep(){const y=scrollY;render();scrollTo(0,y)}
+function go(i){ST.step=Math.max(0,Math.min(STEPS.length-1,i));render();scrollTo(0,0)}
+
+/* ---------- report ---------- */
+function sections(a){const s=ST.settings,ls=m=>Object.keys(m||{}).filter(k=>m[k]).join(', ');
+ return[['Job & client intelligence',[['Job',a.job.title],['Reference',a.job.ref],['Client',a.job.client],['Contact',[a.job.contact,a.job.phone].filter(Boolean).join(' · ')],['Date & time',[fmtDate(a.job.date),[a.job.start,a.job.end].filter(Boolean).join('–')].filter(Boolean).join(' ')],['Site',a.geo.location],['Client requirement',a.job.want],['Deliverables',a.job.deliver],['Access & permissions',a.job.access],['Live changes expected',[a.job.live,a.job.liveNotes].filter(Boolean).join(': ')]]],
+ ['Team & aircraft',[['Remote pilot',a.crew.pilot],['Flyer ID',a.crew.flyerId],['Operator ID',a.crew.operatorId],['Observer(s)',a.crew.observer],['Other crew',a.crew.others],['Aircraft',[a.crew.aircraft,a.crew.classMark,a.crew.mtom&&a.crew.mtom+' g'].filter(Boolean).join(' · ')],['Insurance',a.crew.insurer]]],
+ ['Airspace & legality',[['Type',a.air.type],['Airspace class',a.air.cls],['Category',a.air.category],['Restrictions',ls(a.air.restr)],['ATC permission required',(a.air.atc||{}).req],['ATC details',(()=>{const c=a.air.atc||{};return[c.unit,c.phone&&'tel '+c.phone,c.freq&&'freq '+c.freq,c.contact,c.ref&&'ref '+c.ref,c.status].filter(Boolean).join(' · ')})()],['Permissions',a.air.perms],['Legality',a.air.legal],['Checks done',`${cnt(a.air.checks,AIRCHK)} of ${AIRCHK.length}: ${ls(a.air.checks)}`]]],
+ ['Other air users in the vicinity',(a.air.users||[]).map((u,i)=>[u.type||'Air user '+(i+1),[u.name,[u.dist,u.dir].filter(Boolean).join(' '),u.contact&&'contact: '+u.contact,u.notes].filter(Boolean).join(' · ')||'-'])],
+ ['Scope & flight geography',[['Nearby',ls(a.geo.near)],['Scope notes',a.geo.scope],['Grid / coordinates',a.geo.grid],['what3words',a.geo.w3w],['Max height AGL',a.geo.maxH&&a.geo.maxH+' m'],['Max distance',a.geo.radius&&a.geo.radius+' m'],['Operating area',a.geo.area],['Take-off / landing',a.geo.toff],['Alternate landing',a.geo.alt],['Emergency area',a.geo.emerg],['Ground risk buffer',a.geo.buffer],['Cordon',a.geo.cordon]]],
+ ['On-site dynamic risk assessment',[['Assessed',[fmtDate(a.dyn.date),a.dyn.time].filter(Boolean).join(' ')],['Wind / gusts',[a.dyn.wind,a.dyn.gust].filter(Boolean).join(' / ')],['Temperature',a.dyn.temp&&a.dyn.temp+' °C'],['Visibility / cloud',[a.dyn.vis,a.dyn.cloud].filter(Boolean).join(' / ')],['Precipitation',a.dyn.precip],['Kp index',a.dyn.kp],['People present',a.dyn.people],['Checks done',`${cnt(a.dyn.checks,DYN)} of ${DYN.length}`],['Outstanding checks',DYN.filter(x=>!a.dyn.checks[x]).join(', ')||'None'],['Changes to plan',a.dyn.changes]]],
+ ['Decision & sign-off',[['Decision',a.rec.decision||'Not made'],['Pilot declaration',a.rec.accept?'I am satisfied the residual risk is acceptable to me as the remote pilot. The operation will not present a risk to persons or property greater than an equivalent manned aircraft operation, and will not recklessly or negligently endanger any person or property (Air Navigation Order, Article 241).':'Not signed'],['Remote pilot',a.rec.name],['Date signed',fmtDate(a.rec.date)],['Conditions / notes',a.rec.notes]]]]
+ .map(([t,r])=>[t,r.filter(x=>x[1])])}
+const hzRows=a=>a.hz.map((h,i)=>[String(i+1),h.name+(h.onsite?' (on-site)':''),[Object.keys(h.who).filter(k=>h.who[k]).join(', '),h.how].filter(Boolean).join(': '),iniS(h)?`${h.s}×${h.l}=${iniS(h)} ${bname(band(iniS(h)))}`:'–',h.mit,resS(h)?`${h.rs}×${h.rl}=${resS(h)} ${bname(band(resS(h)))}`:'–',h.cond]);
+const HZH=['#','Hazard','Who / how','Initial','Mitigations','Residual','Conditions'];
+function reportHTML(a,full){const body=`<p style="letter-spacing:.2em;text-transform:uppercase;font-size:12px;margin:0">CaptureWorks · Visuals that work harder</p><h1>Drone pre-flight risk assessment</h1><p>${esc(a.job.title||'')} ${a.job.date?'· '+esc(fmtDate(a.job.date)):''}</p>`+
+ sections(a).slice(0,5).map(([t,r])=>`<h2>${esc(t)}</h2><table>${r.map(([k,v])=>`<tr><th style="width:30%">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`).join('')+
+ `<h2>Hazard register & risk assessment</h2><div class="scroll"><table><tr>${HZH.map(h=>`<th>${h}</th>`).join('')}</tr>${hzRows(a).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div><p>Risk score = severity × likelihood. Bands: Low 1–${ST.settings.lowMax}, Medium ${ST.settings.lowMax+1}–${ST.settings.medMax}, High ${ST.settings.medMax+1}–25.</p>`+
+ sections(a).slice(5).map(([t,r])=>`<h2>${esc(t)}</h2><table>${r.map(([k,v])=>`<tr><th style="width:30%">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`).join('');
+ return full?`<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Risk assessment – ${esc(a.job.title)}</title><style>body{font:14px/1.45 Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:24px}h2{font-size:17px;margin-top:22px;border-bottom:2px solid #111}table{width:100%;border-collapse:collapse}th,td{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f1f1ee}</style></head><body>${body}</body></html>`:body}
+function reportText(a){return['DRONE PRE-FLIGHT RISK ASSESSMENT',...sections(a).slice(0,5).flatMap(([t,r])=>['',t.toUpperCase(),...r.map(([k,v])=>`${k}: ${v}`)]),'','HAZARD REGISTER',...hzRows(a).map(r=>`${r[0]}. ${r[1]} | Who/how: ${r[2]||'-'} | Initial: ${r[3]} | Mitigation: ${r[4]||'-'} | Residual: ${r[5]} | Conditions: ${r[6]||'-'}`),...sections(a).slice(5).flatMap(([t,r])=>['',t.toUpperCase(),...r.map(([k,v])=>`${k}: ${v}`)])].join('\n')}
+const clean=t=>String(t||'').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').slice(0,40);
+const fname=(a,ext)=>['Drone-RA',clean(a.job.client),clean(a.job.title||a.geo.location)||'assessment',a.job.date||today()].filter(Boolean).join('_')+'.'+ext;
+let _logo;async function logoData(){if(_logo!==undefined)return _logo;try{const b=await (await fetch('logo-900.jpg')).blob();_logo=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)})}catch(e){_logo=null}return _logo}
+function ld(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function save(name,data){
+ const blob=data instanceof Blob?data:new Blob([data],{type:name.endsWith('.json')?'application/json':name.endsWith('.html')?'text/html':'application/octet-stream'});
+ const file=new File([blob],name,{type:blob.type});
+ const mobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(mobile&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const url=URL.createObjectURL(blob),l=document.createElement('a');l.href=url;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Saved '+name)}
+async function pdf(a){a=a||cur();toast('Building PDF…');
+ try{if(!(window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API.autoTable)){await ld('lib/jspdf.umd.min.js').catch(()=>ld('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'));await ld('lib/jspdf.plugin.autotable.min.js').catch(()=>ld('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'))}}
+ catch(e){toast('Could not load the PDF tool. Check your connection.');return}
+ const{jsPDF}=window.jspdf,d=new jsPDF({unit:'mm',format:'a4'}),M=14,C={lo:[47,138,70],md:[227,163,0],hi:[198,42,31]};
+ d.setProperties({title:'Drone pre-flight risk assessment – '+(a.job.title||a.geo.location||''),subject:'UAS risk assessment / job pack',author:a.rec.name||a.crew.pilot||'',creator:'CaptureWorks Drone RA'});
+ d.setFillColor(0,0,0);d.rect(0,0,210,30,'F');d.setFillColor(249,112,10);d.rect(0,30,210,1.2,'F');
+ try{const lg=await logoData();if(lg)d.addImage(lg,'JPEG',210-M-46,3,46,24.6)}catch(e){}
+ d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(17);d.text('Drone pre-flight risk assessment',M,14);d.setFont('helvetica','normal');d.setFontSize(10);d.text([a.job.title,fmtDate(a.job.date),a.geo.location].filter(Boolean).join('  ·  ').slice(0,80),M,21);d.setTextColor(249,112,10);d.setFontSize(8);d.text('CAPTUREWORKS  ·  VISUALS THAT WORK HARDER',M,26);d.setTextColor(20);
+ let y=37;const kv=([t,r])=>{if(!r.length)return;d.autoTable({startY:y,head:[[{content:t,colSpan:2}]],body:r,theme:'grid',styles:{fontSize:9,cellPadding:1.8},headStyles:{fillColor:[0,0,0]},columnStyles:{0:{cellWidth:48,fontStyle:'bold'}},margin:{left:M,right:M}});y=d.lastAutoTable.finalY+5};
+ const S=sections(a);S.slice(0,5).forEach(kv);
+ const col=s=>{const m=/=(\d+)/.exec(s);return m?C[band(+m[1])]:null};
+ d.autoTable({startY:y,head:[[{content:'Hazard register & risk assessment',colSpan:7}],HZH],body:hzRows(a).length?hzRows(a):[['','No hazards recorded','','','','','']],theme:'grid',styles:{fontSize:8,cellPadding:1.6},headStyles:{fillColor:[0,0,0]},columnStyles:{0:{cellWidth:7},3:{cellWidth:20},5:{cellWidth:20}},margin:{left:M,right:M},
+  didParseCell:h=>{if(h.section==='body'&&(h.column.index===3||h.column.index===5)){const c=col(h.cell.raw);if(c){h.cell.styles.fillColor=c;h.cell.styles.textColor=c===C.md?[27,20,0]:[255,255,255];h.cell.styles.fontStyle='bold'}}}});
+ y=d.lastAutoTable.finalY+5;
+ const s=ST.settings,mb=[];for(let l=5;l>=1;l--)mb.push([`${l} ${s.lik[l-1]}`,...[1,2,3,4,5].map(v=>String(l*v))]);
+ d.autoTable({startY:y,head:[['Likelihood \\ Severity',...s.sev.map((x,i)=>`${i+1} ${x}`)]],body:mb,theme:'grid',styles:{fontSize:8,halign:'center',cellPadding:1.6},headStyles:{fillColor:[0,0,0]},columnStyles:{0:{halign:'left',fontStyle:'bold',cellWidth:38}},margin:{left:M,right:M},pageBreak:'avoid',
+  didParseCell:h=>{if(h.section==='body'&&h.column.index>0){const c=C[band(+h.cell.raw)];h.cell.styles.fillColor=c;h.cell.styles.textColor=c===C.md?[27,20,0]:[255,255,255]}}});
+ y=d.lastAutoTable.finalY+5;S.slice(5).forEach(kv);
+ if(y>255){d.addPage();y=20}d.setFontSize(10);d.setTextColor(20);d.text('Remote pilot signature: ______________________________     Date: ______________',M,y+8);d.text('Client acknowledgement: _____________________________     Date: ______________',M,y+18);
+ const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFontSize(8);d.setTextColor(110);d.text('A UAS must not present a risk to persons or property greater than that for an equivalent manned aircraft operation (CAA). ANO Article 241.',M,286);d.text(`CaptureWorks  ·  ${fname(a,'pdf')}   ·   Page ${i} of ${n}`,M,291)}
+ await save(fname(a,'pdf'),d.output('blob'))}
+
+function example(){const a=blank();Object.assign(a.job,{title:'Roof inspection, Mill Lane Barns',ref:'J-0142',client:'Hartley Estates',contact:'Site manager',date:today(),start:'10:00',end:'12:00',want:'High-resolution stills of all four roof elevations to locate slipped tiles before winter repairs.',deliver:'Annotated stills (JPEG) and a short summary report within 48 hours.',access:'Landowner permission confirmed by email. Park in the main yard.',live:'Possibly',liveNotes:'May ask for the barn chimney on the day.'});
+ Object.assign(a.crew,{pilot:'',aircraft:'Example 249 g camera drone',mtom:'249'});
+ Object.assign(a.air,{cls:'Class G',category:'Open A1',restr:{'None identified':true},type:'Uncontrolled',atc:{req:'No'},users:[{id:uid(),type:'Airfield / airstrip traffic',name:'Private airstrip',dist:'4 km',dir:'SW',contact:'Airstrip owner (number in job file)',notes:'Mostly weekend flying',hz:''}],legal:'Class G, outside any FRZ. Open A1 with a sub-250 g aircraft; no overflight of assemblies of people.',checks:{'Checked aeronautical chart / drone app (e.g. Drone Assist)':true,'NOTAMs checked for the date and time':true}});
+ Object.assign(a.geo,{location:'Mill Lane Barns, rural farmyard',maxH:'40',radius:'150',area:'Around the barn complex within the farm boundary, max 40 m AGL.',toff:'Grass paddock 30 m west of the main barn',alt:'Yard hardstanding',emerg:'Open field to the north',near:{'Major road':true},scope:'B-road 200 m east. Private airstrip 4 km south-west.'});
+ const h1=mkHz('Ground',PRE.Ground[0][0],PRE.Ground[0][1]);Object.assign(h1,{who:{Public:true,Crew:true},how:'Walkers on the public footpath struck by the aircraft after a loss of control.',s:4,l:3,mit:'Brief and marshal the footpath, pause flight when walkers approach, keep 30 m lateral separation.',rs:4,rl:1,cond:'Fly only when the footpath is clear.'});
+ const h2=mkHz('Ground',PRE.Ground[4][0],PRE.Ground[4][1]);Object.assign(h2,{who:{UAS:true,Property:true},how:'Aircraft strikes the 11 kV line on the east side.',s:3,l:3,mit:'Lines marked on the plan, 20 m lateral separation, no flight east of the barn.',rs:3,rl:1});
+ const h3=mkHz('Air',PRE.Air[0][0],PRE.Air[0][1]);Object.assign(h3,{who:{'Other aircraft':true},how:'Light aircraft departing the airstrip at low level.',s:5,l:2,mit:'Observer lookout to the south-west, stay below 40 m, land immediately if traffic is seen.',rs:5,rl:1});
+ const h4=mkHz('Environment',PRE.Environment[0][0],PRE.Environment[0][1]);Object.assign(h4,{who:{UAS:true},how:'Gusts around the barn roof cause loss of position.',s:3,l:3});
+ a.hz=[h1,h2,h3,h4];return a}
+
+/* ---------- events ---------- */
+function onField(e){const t=e.target,a=cur();
+ if(t.dataset.f&&a){sp(a,t.dataset.f,t.value);if(t.dataset.f==='air.cls'&&t.value)a.air.type=t.value==='Class G'?'Uncontrolled':'Controlled';touch();if(t.dataset.f==='job.title'||t.dataset.f==='geo.location')$('#ttl').textContent=a.job.title||a.geo.location||'Untitled assessment';if(t.dataset.rr&&e.type==='change')rStep();return}
+ if(t.dataset.u&&a){const u=(a.air.users||[]).find(x=>x.id===t.dataset.u);if(u){u[t.dataset.k]=t.value;touch();const h=a.hz.find(x=>x.id===u.hz);if(h&&!h.howEdited){h.how=userDesc(u)}}return}
+ if(t.dataset.h&&a){const h=a.hz.find(x=>x.id===t.dataset.h);if(h){h[t.dataset.k]=t.value;if(t.dataset.k==='how')h.howEdited=true;touch()}return}
+ if(t.dataset.sl){ST.settings[t.dataset.sl][+t.dataset.i]=t.value;saveSet();return}
+ if(t.id==='s-low'||t.id==='s-med'){let lo=Math.round(+$('#s-low').value),md=Math.round(+$('#s-med').value);if(lo>=1&&md>lo&&md<25){ST.settings.lowMax=lo;ST.settings.medMax=md;saveSet();$('#spv').innerHTML=matrix([],'ini')}}}
+function saveSet(){lsSave();if(col)queue('_settings')}
+document.addEventListener('input',onField);document.addEventListener('change',e=>{if(e.target.dataset.rr||(e.target.dataset.u&&e.target.tagName==='SELECT'))onField(e)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg();if(e.key==='Enter'&&(e.target.id==='newhz'||e.target.id==='newos')){e.preventDefault();act(e.target.id==='newhz'?'addhz':'addos',e.target)}});
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)act(b.dataset.act,b)});
+$('#imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:[j];let n=0;for(const a of arr){if(a&&a.job&&Array.isArray(a.hz)){const b={...blank(),...a,id:uid(),updated:Date.now(),synced:false};ST.list[b.id]=b;queue(b.id);n++}}lsSave();render();toast(n?`Restored ${n} assessment${n>1?'s':''}`:'No assessments found in that file')}catch(err){toast('That file could not be read')}});
+
+function act(k,b){const a=cur(),hz=b.dataset&&b.dataset.h&&a?a.hz.find(x=>x.id===b.dataset.h):null;
+ switch(k){
+ case'home':ST.view='home';render();scrollTo(0,0);break;
+ case'new':{const n=blank();ST.list[n.id]=n;ST.curId=n.id;ST.step=0;ST.view='wizard';queue(n.id);lsSave();render();scrollTo(0,0);break}
+ case'example':{const n=example();ST.list[n.id]=n;ST.curId=n.id;ST.step=4;ST.view='wizard';queue(n.id);lsSave();render();scrollTo(0,0);toast('Example opened. Edit anything, or delete it later.');break}
+ case'open':ST.curId=b.dataset.k;ST.step=0;ST.view='wizard';render();scrollTo(0,0);break;
+ case'dup':{const s=ST.list[b.dataset.k];const n=JSON.parse(JSON.stringify(s));Object.assign(n,{id:uid(),created:Date.now(),updated:Date.now(),synced:false});n.job.title=(s.job.title||'Untitled')+' (copy)';n.job.date=today();n.dyn={...blank().dyn};n.rec={...blank().rec};ST.list[n.id]=n;queue(n.id);lsSave();render();toast('Duplicated. On-site and sign-off sections were cleared.');break}
+ case'del':{const s=ST.list[b.dataset.k];dialog(`<h2>Delete this assessment?</h2><p>${esc(s.job.title||s.geo.location||'Untitled assessment')} will be removed from this device. Download a backup first if you need a record.</p><div class="row"><button class="btn" data-act="x">Cancel</button><button class="btn pri" data-act="delok" data-k="${s.id}">Delete</button></div>`);break}
+ case'delok':{const id=b.dataset.k;delete ST.list[id];deleted.add(id);lsSave();queue(id);closeDlg();render();toast('Deleted');break}
+ case'x':closeDlg();break;
+ case'import':$('#imp').click();break;
+ case'settings':ST.back=ST.view;ST.view='settings';render();scrollTo(0,0);break;
+ case'sdone':ST.view=ST.back==='wizard'&&cur()?'wizard':'home';render();break;
+ case'sreset':ST.settings=JSON.parse(JSON.stringify(DEF));saveSet();render();break;
+ case'prev':if(ST.step)go(ST.step-1);else act('home',b);break;
+ case'next':if(ST.step<STEPS.length-1)go(ST.step+1);else{act('home',b);toast('Saved')}break;
+ case'goto':go(+b.dataset.k);break;
+ case'chip':{const m=gp(a,b.dataset.p)||{};m[b.dataset.k]=!m[b.dataset.k];sp(a,b.dataset.p,m);touch();rStep();break}
+ case'pre':{const n=b.dataset.k,i=a.hz.findIndex(h=>h.name===n);if(i>=0){const h=a.hz[i];if(h.how||h.mit||h.s){dialog(`<h2>Remove “${esc(n)}”?</h2><p>It already has scores or notes.</p><div class="row"><button class="btn" data-act="x">Keep</button><button class="btn pri" data-act="rmok" data-h="${h.id}">Remove</button></div>`);break}a.hz.splice(i,1)}else{const p=PRE[b.dataset.g].find(x=>x[0]===n);a.hz.push(mkHz(b.dataset.g,n,p&&p[1]))}touch();rStep();break}
+ case'addhz':case'addos':{const inp=$(k==='addhz'?'#newhz':'#newos'),v=inp.value.trim();if(!v){inp.focus();return}a.hz.push(mkHz(k==='addos'?'On-site':'Other',v,'',k==='addos'));touch();rStep();toast('Hazard added');break}
+ case'rmhz':dialog(`<h2>Remove “${esc(hz.name)}”?</h2><div class="row"><button class="btn" data-act="x">Keep</button><button class="btn pri" data-act="rmok" data-h="${hz.id}">Remove</button></div>`);break;
+ case'rmok':a.hz=a.hz.filter(x=>x.id!==b.dataset.h);touch();closeDlg();rStep();break;
+ case'who':hz.who[b.dataset.k]=!hz.who[b.dataset.k];touch();rStep();break;
+ case'seg':{const v=+b.dataset.v;hz[b.dataset.k]=hz[b.dataset.k]===v?0:v;if(b.dataset.k==='s'&&!hz.rs)hz.rs=hz.s;touch();rStep();break}
+ case'usehint':hz.mit=hz.hint;touch();rStep();break;
+ case'mode':ST.mode=b.dataset.k;rStep();break;
+ case'stamp':a.dyn.date=today();a.dyn.time=nowHM();touch();rStep();break;
+ case'allchk':DYN.forEach(x=>a.dyn.checks[x]=true);touch();rStep();break;
+ case'accept':a.rec.accept=!a.rec.accept;if(a.rec.accept&&!a.rec.date)a.rec.date=today();if(a.rec.accept&&!a.rec.name)a.rec.name=a.crew.pilot;touch();rStep();break;
+ case'dec':a.rec.decision=a.rec.decision===b.dataset.k?'':b.dataset.k;touch();rStep();break;
+ case'adduser':(a.air.users||(a.air.users=[])).push({id:uid(),type:'',name:'',dist:'',dir:'',contact:'',notes:'',hz:''});touch();rStep();break;
+ case'rmuser':a.air.users=a.air.users.filter(u=>u.id!==b.dataset.k);touch();rStep();break;
+ case'userhz':{const u=a.air.users.find(x=>x.id===b.dataset.k);const h=mkHz('Air',u.type||u.name||'Other air user','Contact the operator, agree heights and times, observer lookout in their direction, land if traffic approaches');h.who={'Other aircraft':true,UAS:true};h.how=userDesc(u);h.name=(u.type||'Other air user')+(u.name?' – '+u.name:'');a.hz.push(h);u.hz=h.id;touch();rStep();toast('Added to the hazard register');break}
+ case'pdf':pdf(b.dataset.k?ST.list[b.dataset.k]:cur());break;
+ case'json':save(fname(a,'json'),JSON.stringify(a,null,2));break;
+ case'copy':navigator.clipboard.writeText(reportText(a)).then(()=>toast('Copied to clipboard'),()=>toast('Copy was blocked by the browser'));break;
+ case'preview':dialog(`<div class="row" style="justify-content:space-between"><h2>Report</h2><button class="btn sm" data-act="x">Close</button></div><div class="rep">${reportHTML(a)}</div><div class="row"><button class="btn pri" data-act="pdf">Download PDF</button><button class="btn" data-act="html">Download HTML</button></div>`,1);break;
+ case'html':save(fname(a,'html'),reportHTML(a,1));break;
+ case'install':if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.finally(()=>{deferredInstall=null;render()})}break;
+ case'noinstall':localStorage.setItem('cw.hideInstall','1');render();break;
+ }}
+
+lsLoad();render();setStat('Saved on this device');initDb();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
