@@ -1,5 +1,5 @@
 // CaptureWorks Drone RA service worker: app shell cached for offline use on site.
-const VERSION = 'cw-dra-v1';
+const VERSION = 'cw-dra-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo-900.jpg', 'mark.jpg', 'favicon.ico',
   'icons/icon-32.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'lib/jspdf.umd.min.js', 'lib/jspdf.plugin.autotable.min.js'];
