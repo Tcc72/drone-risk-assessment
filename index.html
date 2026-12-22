@@ -39,6 +39,7 @@ a{color:var(--acc)}
 .top .brand img{height:36px;width:auto;display:block}.top .brand .o{color:var(--acc)}
 .wm{font-family:Michroma,sans-serif}.tagline{font:500 13px Barlow,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);margin:8px 0 0}
 .hero-logo{width:100%;max-width:440px;height:auto;display:block;border-radius:10px}
+#bguide{flex:none}#bguide[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .top .t{flex:1;font-size:15px;color:#c9ccd1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat{font-size:13px;color:#aeb3ba;white-space:nowrap}
 main{max-width:980px;margin:0 auto;padding:20px max(4vw,14px) 120px}
@@ -114,6 +115,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;font-weight:600;max-width:90vw}
 .toast.on{opacity:1}
 .rep table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 16px}.rep th,.rep td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;white-space:pre-line}.rep th{background:var(--field)}
+.gd section,.gd .gb{scroll-margin-top:84px}.gd h3{margin:22px 0 8px;color:var(--acc)}.gd [hidden]{display:none!important}
+.gd dl{margin:12px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gd dl div{display:grid;grid-template-columns:minmax(96px,30%) minmax(0,1fr);gap:12px;padding:10px 12px}.gd dl div:nth-child(even){background:var(--field)}
+.gd dt{font-weight:700;overflow-wrap:anywhere}.gd dd{margin:0}
+.gd svg{display:block;width:100%;max-width:560px;height:auto;margin:16px auto 4px;font:600 15px Barlow,sans-serif;fill:var(--ink)}
 .muted{color:var(--mute)}.small{font-size:14px}
 .scroll{overflow-x:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -123,7 +129,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box
 </style>
 </head>
 <body>
-<header class="top"><button class="brand" data-act="home" aria-label="All assessments"><img src="mark.jpg" alt="" width="58" height="36"><span class="hide-sm">CAPTURE<span class="o">WORKS</span></span></button><span class="t" id="ttl"></span><span class="stat" id="stat">Loading…</span></header>
+<header class="top"><button class="brand" data-act="home" aria-label="All assessments"><img src="mark.jpg" alt="" width="58" height="36"><span class="hide-sm">CAPTURE<span class="o">WORKS</span></span></button><span class="t" id="ttl"></span><span class="stat" id="stat">Loading…</span><button class="btn sm" data-act="guide" id="bguide" aria-pressed="false">Guide</button></header>
 <main id="app"><p>Loading the risk assessment tool…</p></main>
 <div class="nav" id="nav" hidden><div class="in"><button class="btn" data-act="prev" id="bprev">Back</button><button class="btn pri" data-act="next" id="bnext">Next</button></div></div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box" id="dlgb"></div></div>
@@ -334,7 +340,7 @@ const SR=[
 /* ---------- views ---------- */
 function home(){const L=Object.values(ST.list).sort((a,b)=>b.updated-a.updated);
  return`<section class="card hero"><div><img class="hero-logo" src="logo-900.jpg" alt="CaptureWorks, visuals that work harder" width="900" height="482"><h1 style="margin-top:18px">Drone pre-flight risk assessments</h1><p class="lede">A step-by-step job pack: client intelligence, airspace, flight geography, hazards, a 5×5 risk matrix with mitigations, an on-site dynamic assessment and a signed decision.</p>
- <div class="row" style="margin-top:16px"><button class="btn pri" data-act="new">New assessment</button><button class="btn" data-act="example">Open an example</button><button class="btn" data-act="import">Restore backup</button><button class="btn" data-act="settings">Risk matrix settings</button></div></div>
+ <div class="row" style="margin-top:16px"><button class="btn pri" data-act="new">New assessment</button><button class="btn" data-act="example">Open an example</button><button class="btn" data-act="import">Restore backup</button><button class="btn" data-act="settings">Risk matrix settings</button><button class="btn" data-act="guide">RPC-L1 guide</button></div></div>
  <div>${matrix([],'ini')}</div></section>
  ${installCard()}<section class="card"><h2>Your assessments</h2>${L.length?`<div class="lst">${L.map(a=>{const r=Math.max(0,...a.hz.map(effS));return`<div class="item"><div><h3>${esc(a.job.title||a.geo.location||'Untitled assessment')}</h3><p>${esc([a.job.client,fmtDate(a.job.date),a.geo.location].filter(Boolean).join(' · '))}</p><p>${a.hz.length} hazards · ${r?badge(r):'not scored'} · ${a.rec.decision?esc(a.rec.decision):'Draft'}</p></div><div class="acts"><button class="btn pri sm" data-act="open" data-k="${a.id}">Open</button><button class="btn sm" data-act="pdf" data-k="${a.id}">PDF</button><button class="btn sm" data-act="dup" data-k="${a.id}">Duplicate</button><button class="btn sm" data-act="del" data-k="${a.id}">Delete</button></div></div>`}).join('')}</div>`:'<p class="muted">No assessments yet. Start a new one, or open the example to see how it works.</p>'}</section>
  <section class="card"><h2>Why this matters</h2>
@@ -357,11 +363,60 @@ function settings(){const s=ST.settings;
  <div class="grid">${[0,1,2,3,4].map(i=>`<label class="fl">Likelihood ${i+1}<small>${LIKH[i]}</small><input data-sl="lik" data-i="${i}" value="${esc(s.lik[i])}"></label>`).join('')}</div>
  <div id="spv">${matrix([],'ini')}</div>
  <div class="row" style="margin-top:16px"><button class="btn pri" data-act="sdone">Done</button><button class="btn" data-act="sreset">Reset to default</button></div></section>`}
+/* ---------- RPC-L1 reference guide ----------
+   Look-up only: nothing here feeds an assessment or its report.
+   Blocks: h = sub-heading, rows = [code, meaning], p = paragraphs (trusted HTML), svg = diagram. */
+const GUIDE_CHECKED='16 December 2026';
+const GUIDE=[
+ ['law','Law, regulator and information',[
+  {rows:[['2019/947','UK UAS operational rules: Open and Specific categories.'],['CAA','Civil Aviation Authority: regulator.'],['AAIB','Air Accidents Investigation Branch: independent investigator.'],['ANO','Air Navigation Order: legislation. Article 241 concerns endangerment.'],['AIP','Aeronautical Information Publication: published aeronautical information.'],['NATS / ATC','Air navigation services / Air Traffic Control.'],['RAE(PC)','Recognised Assessment Entity for Pilot Competence.'],['CAP / MOR','Civil Aviation Publication / Mandatory Occurrence Report.'],['OA / RPC','Operational Authorisation / Remote Pilot Certificate.']]},
+  {p:['<b>Memory hook:</b> ANO is law; AIP is information; CAA regulates; AAIB investigates.']}]],
+ ['airspace','Airspace and AIP',[
+  {rows:[['GEN / ENR / AD','AIP sections: General / En-route / Aerodromes. Think three filing cabinets. AD covers individual aerodromes and runways.'],['AIP SUP / AIC','AIP Supplement / Aeronautical Information Circular.'],['NOTAM','Time-sensitive aeronautical notice; check before flight.'],['ATZ / FRZ','Aerodrome Traffic Zone / Flight Restriction Zone.'],['CTR / CTA / TMA','Control Zone / Control Area / Terminal Control Area.'],['CTA','Check its published lower limit; below it is not inside that CTA.'],['TMZ / RMZ','Transponder Mandatory Zone / Radio Mandatory Zone. Check local access requirements.'],['TRA','Temporary Reserved Area.'],['VFR / IFR','Visual Flight Rules / Instrument Flight Rules.'],['VMC / IMC','Visual / Instrument Meteorological Conditions.'],['P / R / D','Prohibited / Restricted / Danger area.']]},
+  {svg:'<svg viewBox="0 0 560 150" role="img" aria-label="A CTR starts at the surface. A CTA sits above it and starts above the surface."><rect x="30" y="8" width="500" height="58" fill="#f9700a" fill-opacity=".22" stroke="#f9700a"/><rect x="205" y="66" width="150" height="54" fill="#f9700a" fill-opacity=".5" stroke="#f9700a"/><path d="M10 120H550" stroke="currentColor" stroke-width="2"/><g text-anchor="middle"><text x="280" y="42">CTA: starts above surface</text><text x="280" y="98">CTR: surface</text><text x="280" y="142">Ground / aerodrome</text></g></svg>'},
+  {h:'Airspace classes',rows:[['Class A','IFR clearance; VFR normally prohibited.'],['Class B / C / D','IFR and VFR clearance required.'],['Class E','IFR clearance required; VFR clearance not required solely because of class.'],['Class F / G','Uncontrolled; no general clearance solely because of class.']]},
+  {p:['Not all classes are used in the UK. These are general rules of the air, not drone permissions. Check FRZ permissions, restrictions and OA conditions separately.']}]],
+ ['pressure','Altitude and pressure',[
+  {rows:[['AGL / AMSL','Above Ground Level / Above Mean Sea Level.'],['QNH','Altimeter setting giving approximate altitude AMSL.'],['QFE','Altimeter setting giving height above a specified datum.'],['FL','Flight Level, referenced to standard pressure.'],['hPa','Hectopascals; pressure unit.'],['1013.25 hPa','Standard pressure setting for flight levels.']]},
+  {svg:'<svg viewBox="0 0 560 190" role="img" aria-label="An aircraft 600 feet above an aerodrome datum of 420 feet AMSL is at 1,020 feet AMSL."><g stroke="currentColor" stroke-dasharray="5 4"><path d="M10 30H550" stroke="#f9700a"/><path d="M10 105H550"/><path d="M10 170H550"/></g><path d="M370 30V105" stroke="#f9700a" stroke-width="3"/><path d="M465 30V170" stroke="currentColor" stroke-width="3"/><text x="10" y="22">Aircraft: 1,020 ft AMSL</text><text x="10" y="97">Aerodrome datum: 420 ft AMSL</text><text x="10" y="162">Mean sea level: 0 ft</text><text x="380" y="72">600 ft QFE</text><text x="475" y="142">1,020 ft</text></svg>'},
+  {h:'Two calculations',p:['<b>AMSL − ground elevation = AGL.</b><br>Example: 280 m AMSL − 180 m terrain = 100 m AGL.','<b>QFE height + datum elevation = approximate AMSL.</b><br>Example: 600 ft + 420 ft = 1,020 ft AMSL.','<b>Memory hook:</b> QFE, think field reference. QNH, think sea-level reference. These are memory aids, not official expansions.','A drone’s take-off-relative height is not necessarily its height above the terrain beneath it.']},
+  {h:'Conversions',rows:[['1 knot','0.514 m/s approximately.'],['1 metre','3.28 feet approximately.'],['120 m','394 ft approximately; 400 ft is about 122 m.'],['UTC / GMT / BST','UTC and GMT have the same offset; BST = UTC + 1 hour.']]}]],
+ ['weather','Weather decoding',[
+  {rows:[['METAR','Observed aerodrome weather.'],['TAF','Terminal Aerodrome Forecast.'],['27015G25KT','Wind FROM 270° at 15 knots, gusting 25.'],['4000 / 9999','Visibility 4,000 m / 10 km or more.'],['BR / FG','Mist / fog.'],['BKN012','Broken cloud at 1,200 ft above aerodrome level.'],['08/06','Temperature 8°C; dew point 6°C.'],['M02/M04','Temperature −2°C; dew point −4°C.'],['Q0998','QNH 998 hPa; Q plus four digits = pressure.'],['VRB / 00000KT','Variable wind / calm wind.']]},
+  {h:'Cloud cover: add two zeros to the height code',rows:[['FEW005','Few (1–2 oktas), 500 ft.'],['SCT015','Scattered (3–4 oktas), 1,500 ft.'],['BKN025','Broken (5–7 oktas), 2,500 ft.'],['OVC100','Overcast (8 oktas), 10,000 ft.']]},
+  {h:'Other weather codes',rows:[['CAVOK','Visibility ≥10 km, no significant weather or operationally significant cloud as defined.'],['TEMPO / BECMG / PROB','Temporary fluctuations / becoming / probability.'],['RA / SN / DZ / SH','Rain / snow / drizzle / showers.'],['TS / CB / TCU','Thunderstorm / cumulonimbus / towering cumulus.'],['FZ / SIGMET','Freezing / significant meteorological information.']]}]],
+ ['aircraft','Aircraft and batteries',[
+  {rows:[['IMU','Inertial Measurement Unit: accelerometers and gyroscopes.'],['ESC','Electronic Speed Controller: regulates motor operation.'],['GNSS / GPS','Global Navigation Satellite System / Global Positioning System.'],['RTK','Real-Time Kinematic positioning.'],['BMS / LiPo','Battery Management System / lithium polymer.'],['CG / RPM','Centre of Gravity / Revolutions Per Minute.'],['Gyroscope','Angular rotation rate.'],['Accelerometer','Specific force.'],['Magnetometer','Magnetic field, used for heading estimation.'],['Barometer','Atmospheric pressure, used for altitude estimation.']]},
+  {h:'Three axes',rows:[['Pitch','Nose up/down; lateral axis.'],['Roll','Tilt left/right; longitudinal axis.'],['Yaw','Heading rotation; vertical axis. Mode 2 left stick sideways.']]},
+  {h:'Battery maths',rows:[['Series','Voltage adds; Ah stays the same for identical cells.'],['Parallel','Ah adds; voltage stays the same for identical batteries.'],['Conventional LiPo','3.7 V nominal; 4.2 V fully charged per cell.'],['6S','22.2 V nominal; 25.2 V fully charged.'],['Wh','V × Ah. 5,000 mAh = 5 Ah; 22.2 V × 5 Ah = 111 Wh.']]},
+  {p:['Cold batteries may sag under load. Added payload generally increases power demand and reduces endurance. Follow aircraft-specific limits.']}]],
+ ['human','Human factors and operations',[
+  {rows:[['IMSAFE','Illness, Medication, Stress, Alcohol, Fatigue, Emotion.'],['CRM / SA','Crew Resource Management / Situational Awareness.'],['Confirmation bias','Favouring evidence that supports an existing belief.'],['Attentional tunnelling','Fixating on one task at the expense of other information.'],['Complacency','Familiarity reducing vigilance.'],['Plan continuation bias','Continuing despite evidence that the plan should change.'],['Spatial disorientation','Incorrect perception of orientation or movement.'],['Readback','Repeat critical information to confirm understanding.']]},
+  {h:'Weather and performance traps',rows:[['Hot / low pressure','Lower air density; generally reduced rotorcraft performance.'],['High density altitude','Less dense air, reduced performance margins.'],['Dew point close to temperature','Increased likelihood of saturation, mist or fog.'],['Wind shear','Change in wind speed or direction over a short distance.'],['Mechanical turbulence','Air disturbed by terrain or structures.'],['Headwind / tailwind','At a given airspeed, decreases / increases groundspeed.'],['Icing','Supercooled droplets can freeze on aircraft; degrade lift and increase power demand.']]},
+  {h:'Operating priorities',p:['Maintain control, monitor airspace, give way to crewed aircraft and follow aircraft-specific procedures. Stop and reassess when site conditions change. Investigate technical warnings before flight.','Contingency procedures manage abnormal conditions; emergency procedures address urgent threats.']}]],
+ ['sora','Specific Category and SORA',[
+  {rows:[['UA / UAS / UAV','Unmanned Aircraft / Unmanned Aircraft System / Unmanned Aerial Vehicle.'],['VLOS / BVLOS','Visual Line of Sight / Beyond Visual Line of Sight.'],['VM / VO','Visual Mitigations / Visual Observer.'],['C2 / RTH','Command and Control / Return to Home.'],['MTOM','Maximum Take-Off Mass.'],['OM / ERP','Operations Manual / Emergency Response Plan.'],['SORA / PDRA','Specific Operations Risk Assessment / Pre-Defined Risk Assessment.'],['GRC / ARC','Ground Risk Class / Air Risk Class.'],['SAIL / OSO','Specific Assurance and Integrity Level / Operational Safety Objective.'],['GRB','Ground Risk Buffer.']]},
+  {h:'CAA requirements (checked '+GUIDE_CHECKED+')',p:['RPC-L1 Part A covers VLOS; Part B adds BVLOS with Visual Mitigations, subject to the appropriate OA. Rotorcraft certificate validity is five years; maintain a valid Flyer ID and at least two hours of live flight in the preceding 90 days. PDRA01 also requires recent experience on similar or equivalent UAS.','The operator needs an appropriate OA for Specific Category operations. UK SORA and PDRA are routes to authorisation; UK SORA replaced the OSC application method on 23 April 2025. SAIL is derived from ground and air risk and determines applicable safety objectives.']}]],
+ ['sources','Sources and scope',[
+  {h:'CAA sources',p:[['Remote pilot certificates','https://www.caa.co.uk/drones/specific-category/remote-pilot-qualifications/level-1-2-and-3-remote-pilot-certificates-and-gvc/'],['UK Regulation (EU) 2019/947, September 2026, p. 196','https://regulatorylibrary.caa.co.uk/2019-947-pdf/PDF.pdf#page=196'],['Specific Category overview','https://www.caa.co.uk/drones/specific-category/specific-category-overview/'],['PDRA01 remote pilot competencies','https://www.caa.co.uk/drones/specific-category/pdra01-operational-authorisation/remote-pilot-competencies-and-responsibilities/'],['Getting started with UK SORA','https://www.caa.co.uk/drones/specific-category/uk-sora-based-operational-authorisations/getting-started-with-uk-sora/'],['UK SORA-based Operational Authorisations','https://www.caa.co.uk/drones/specific-category/uk-sora-based-operational-authorisations/uk-sora-based-operational-authorisations/']].map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`)},
+  {h:'Scope and limitations',p:['Regulatory facts were checked against these CAA publications on '+GUIDE_CHECKED+'. General meteorology, technical explanations and memory aids are study summaries, not quotations from the CAA.','This is not a complete syllabus, official glossary, flight planning document or substitute for current regulations, the applicable OA, operations manual or manufacturer instructions.']}]]];
+function guide(){return`<div class="gd"><section class="card"><div class="row" style="justify-content:space-between"><h1>RPC-L1 guide</h1><button class="btn" data-act="gback">${ST.gback==='wizard'?'Back to assessment':'Back'}</button></div>
+ <p class="lede">Quick reference for UK drone theory: rotorcraft, Part A. A study aid, not an operational authorisation. Always check current CAA rules before you fly.</p>
+ <label class="fl" style="margin-top:14px" for="gq"><span>Search the guide</span><input id="gq" type="search" placeholder="e.g. QNH, TMZ, battery" autocomplete="off"></label>
+ <div class="chips">${GUIDE.map(([id,t])=>`<button type="button" class="chip" data-act="gjump" data-k="${id}">${t}</button>`).join('')}</div>
+ <p id="gn" class="muted" role="status" style="margin:12px 0 0"></p></section>
+ ${GUIDE.map(([id,t,bs])=>`<section class="card" id="g-${id}" data-gs><h2>${t}</h2>${bs.map(b=>`<div class="gb">${b.h?`<h3>${b.h}</h3>`:''}${b.rows?`<dl>${b.rows.map(([c,m])=>`<div data-gi><dt>${esc(c)}</dt> <dd>${esc(m)}</dd></div>`).join('')}</dl>`:''}${b.svg||''}${(b.p||[]).map(x=>`<p data-gi>${x}</p>`).join('')}</div>`).join('')}</section>`).join('')}</div>`}
+function guideFilter(q){const ws=q.toLowerCase().split(/\s+/).filter(Boolean);let n=0;
+ document.querySelectorAll('.gd [data-gi]').forEach(e=>{const t=[e,e.closest('.gb').querySelector('h3'),e.closest('[data-gs]').querySelector('h2')].map(x=>x?x.textContent:'').join(' ').toLowerCase();e.hidden=!ws.every(w=>t.includes(w));if(!e.hidden)n++});
+ document.querySelectorAll('.gd svg,.gd .chips').forEach(e=>e.toggleAttribute('hidden',ws.length>0));
+ document.querySelectorAll('.gd .gb,.gd [data-gs]').forEach(e=>{e.hidden=ws.length>0&&!e.querySelector('[data-gi]:not([hidden])')});
+ $('#gn').textContent=!ws.length?'':n?`${n} ${n===1?'entry':'entries'} found`:'Nothing found. Try a shorter word or a single code.'}
 function wizard(){const a=cur();
  return`<nav class="steps" aria-label="Steps">${STEPS.map((t,i)=>`<button data-act="goto" data-k="${i}" class="${stepDone[i](a)?'done':''}" ${i===ST.step?'aria-current="step"':''}><b>${stepDone[i](a)?'✓':i+1}</b>${esc(t)}</button>`).join('')}</nav><section class="card" id="step">${SR[ST.step](a)}</section>`}
 function render(){const v=ST.view,a=cur();
  if(v==='wizard'&&!a)ST.view='home';
- $('#app').innerHTML=ST.view==='wizard'?wizard():ST.view==='settings'?settings():home();
+ $('#app').innerHTML=ST.view==='wizard'?wizard():ST.view==='settings'?settings():ST.view==='guide'?guide():home();
+ $('#bguide').setAttribute('aria-pressed',ST.view==='guide');
  $('#nav').hidden=ST.view!=='wizard';
  $('#ttl').textContent=ST.view==='wizard'?(a.job.title||a.geo.location||'Untitled assessment'):'';
  if(ST.view==='wizard'){$('#bprev').textContent=ST.step?'Back':'All assessments';$('#bnext').textContent=ST.step===STEPS.length-1?'Finish':'Next: '+STEPS[ST.step+1];
@@ -432,6 +487,7 @@ function example(){const a=blank();Object.assign(a.job,{title:'Roof inspection, 
 
 /* ---------- events ---------- */
 function onField(e){const t=e.target,a=cur();
+ if(t.id==='gq'){guideFilter(t.value);return}
  if(t.dataset.f&&a){sp(a,t.dataset.f,t.value);if(t.dataset.f==='air.cls'&&t.value)a.air.type=t.value==='Class G'?'Uncontrolled':'Controlled';touch();if(t.dataset.f==='job.title'||t.dataset.f==='geo.location')$('#ttl').textContent=a.job.title||a.geo.location||'Untitled assessment';if(t.dataset.rr&&e.type==='change')rStep();return}
  if(t.dataset.u&&a){const u=(a.air.users||[]).find(x=>x.id===t.dataset.u);if(u){u[t.dataset.k]=t.value;touch();const h=a.hz.find(x=>x.id===u.hz);if(h&&!h.howEdited){h.how=userDesc(u)}}return}
  if(t.dataset.h&&a){const h=a.hz.find(x=>x.id===t.dataset.h);if(h){h[t.dataset.k]=t.value;if(t.dataset.k==='how')h.howEdited=true;touch()}return}
@@ -456,6 +512,9 @@ function act(k,b){const a=cur(),hz=b.dataset&&b.dataset.h&&a?a.hz.find(x=>x.id==
  case'delok':{const id=b.dataset.k;delete ST.list[id];deleted.add(id);lsSave();queue(id);closeDlg();render();toast('Deleted');break}
  case'x':closeDlg();break;
  case'import':$('#imp').click();break;
+ case'guide':if(ST.view==='guide'){act('gback',b);break}ST.gback=ST.view;ST.gy=scrollY;ST.view='guide';render();scrollTo(0,0);break;
+ case'gback':ST.view=ST.gback||'home';render();scrollTo(0,ST.gy||0);break;
+ case'gjump':$('#gq').value='';guideFilter('');$('#g-'+b.dataset.k).scrollIntoView();break;
  case'settings':ST.back=ST.view;ST.view='settings';render();scrollTo(0,0);break;
  case'sdone':ST.view=ST.back==='wizard'&&cur()?'wizard':'home';render();break;
  case'sreset':ST.settings=JSON.parse(JSON.stringify(DEF));saveSet();render();break;
